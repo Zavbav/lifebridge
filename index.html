@@ -1269,6 +1269,72 @@ footer a{color:#67d8f2!important}
  .hero-dashboard,.lb-home-department,.tool-card,.card,.panel,.section-card,.command-card{transform:none!important;transition:none!important}
 }
 
+
+/* LifeBridge 2.0 — Blackout finish: richer blacks, restrained light, consistent depth */
+:root{
+ --lb-black:#030407;--lb-ink:#f5f7ff;--lb-muted:#a7b1c6;
+ --lb-blue:#2563eb;--lb-cyan:#22d3ee;--lb-violet:#8b5cf6;--lb-pink:#ec4899;
+ --bg:#030407;--surface:#0b101c;--surface2:#111a2b;
+}
+html{background:var(--lb-black)!important}
+html body{
+ background:
+  radial-gradient(ellipse 48% 34% at 8% 0%,rgba(37,99,235,.17),transparent 72%),
+  radial-gradient(ellipse 38% 30% at 94% 14%,rgba(139,92,246,.12),transparent 72%),
+  radial-gradient(ellipse 46% 36% at 52% 100%,rgba(34,211,238,.07),transparent 72%),
+  var(--lb-black)!important;
+}
+body:before{opacity:.82!important}
+.topbar{background:rgba(3,4,7,.84)!important;border-bottom-color:rgba(148,163,184,.13)!important}
+.logo-mark{filter:drop-shadow(0 0 12px rgba(34,211,238,.28)) drop-shadow(0 0 22px rgba(139,92,246,.16))}
+.hero-upgraded{isolation:isolate}
+.hero-upgraded:before{
+ content:"";position:absolute;z-index:-1;left:50%;top:4%;width:min(78vw,900px);height:440px;
+ transform:translateX(-50%);pointer-events:none;border-radius:50%;
+ background:radial-gradient(ellipse,rgba(37,99,235,.13),rgba(139,92,246,.055) 42%,transparent 72%);
+ filter:blur(28px);
+}
+.hero-dashboard{
+ background:linear-gradient(145deg,rgba(19,25,40,.98),rgba(7,10,18,.99) 68%,rgba(10,20,36,.98))!important;
+ border-color:rgba(148,163,184,.22)!important;
+ box-shadow:0 34px 90px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.025),inset 0 1px rgba(255,255,255,.1)!important;
+}
+#home .lb-home-hub{
+ background:linear-gradient(145deg,rgba(13,17,28,.96),rgba(5,8,14,.97))!important;
+ border-color:rgba(148,163,184,.17)!important;
+ box-shadow:0 28px 75px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.055)!important;
+}
+.lb-home-department{
+ background:linear-gradient(145deg,rgba(24,31,48,.97),rgba(9,13,23,.99))!important;
+ border-color:rgba(148,163,184,.18)!important;
+ box-shadow:0 13px 0 -8px rgba(0,0,0,.85),0 20px 40px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.07)!important;
+}
+.lb-home-department:nth-child(4n+2) .lb-home-dept-icon{color:#c4b5fd!important;background:rgba(139,92,246,.14)!important;border-color:rgba(167,139,250,.22)!important;box-shadow:0 8px 22px rgba(139,92,246,.16)}
+.lb-home-department:nth-child(4n+3) .lb-home-dept-icon{color:#f9a8d4!important;background:rgba(236,72,153,.11)!important;border-color:rgba(236,72,153,.2)!important;box-shadow:0 8px 22px rgba(236,72,153,.12)}
+.tool-card,.card,.panel,.section-card,.hero-panel,.command-card,.lb-start-card,.lb-discover-card,.lb-video-card{
+ background:linear-gradient(145deg,rgba(17,23,36,.97),rgba(7,10,17,.99))!important;
+ border-color:rgba(148,163,184,.17)!important;
+ box-shadow:0 18px 44px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.045)!important;
+}
+.tool-card:hover,.card:hover,.panel:hover,.section-card:hover,.command-card:hover,.lb-start-card:hover,.lb-discover-card:hover,.lb-video-card:hover{
+ border-color:rgba(34,211,238,.35)!important;
+ box-shadow:0 24px 48px rgba(0,0,0,.44),0 0 28px rgba(34,211,238,.075),inset 0 1px rgba(255,255,255,.07)!important;
+}
+.lb-home-quick-row a{background:linear-gradient(145deg,rgba(20,27,42,.88),rgba(7,11,19,.96))!important}
+.btn.primary,.lb-main-cta{
+ background:linear-gradient(105deg,#2458df 0%,#167fc9 58%,#159bb5 100%)!important;
+ box-shadow:0 12px 28px rgba(37,99,235,.25),inset 0 1px rgba(255,255,255,.2)!important;
+}
+.hero-secondary{background:linear-gradient(145deg,rgba(22,29,44,.94),rgba(8,12,20,.98))!important;border-color:rgba(148,163,184,.23)!important}
+input,select,textarea{background:rgba(5,8,14,.92)!important;border-color:rgba(148,163,184,.23)!important}
+footer{background:#020306!important}
+@media(max-width:760px){
+ .hero-upgraded:before{width:100%;height:300px;top:0}
+ .hero-dashboard{box-shadow:0 22px 48px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.08)!important}
+}
+@media(hover:none){
+ .lb-home-department:hover,.tool-card:hover,.card:hover,.panel:hover,.section-card:hover{transform:none!important}
+}
 </style>
 </head>
 <body>
