@@ -1209,6 +1209,66 @@ footer a{color:#67d8f2!important}
  html{scroll-behavior:auto}
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* LifeBridge 2.0 — dimensional depth */
+#home .hero-grid{perspective:1500px;perspective-origin:55% 45%}
+.hero-dashboard{
+ transform:perspective(1400px) rotateY(-5deg) rotateX(2deg) translateZ(0);
+ transform-style:preserve-3d;
+ position:relative;
+ transition:transform .55s cubic-bezier(.2,.75,.25,1),box-shadow .55s ease;
+ box-shadow:22px 28px 0 -18px rgba(37,99,235,.2),0 34px 90px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.09)!important;
+}
+.hero-dashboard:before{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(135deg,rgba(255,255,255,.10),transparent 24%,transparent 72%,rgba(34,211,238,.07));
+ transform:translateZ(2px);
+}
+.hero-dashboard:after{
+ content:"";position:absolute;left:8%;right:8%;bottom:-15px;height:24px;border-radius:50%;
+ background:rgba(34,211,238,.2);filter:blur(22px);z-index:-1;
+}
+.hero-dashboard:hover{transform:perspective(1400px) rotateY(-1deg) rotateX(0deg) translateY(-7px);box-shadow:12px 34px 90px rgba(0,0,0,.5),0 0 35px rgba(34,211,238,.10)!important}
+.hero-focus,.hero-mini-stats>div,.lb-weekly-pulse,.hero-dash-bottom{
+ transform:translateZ(12px);transform-style:preserve-3d;
+}
+.lb-home-departments{perspective:1100px}
+.lb-home-department{
+ position:relative;overflow:hidden;transform-style:preserve-3d;
+ box-shadow:0 12px 0 -7px rgba(3,8,20,.65),0 18px 34px rgba(0,0,0,.22)!important;
+}
+.lb-home-department:before{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(135deg,rgba(255,255,255,.10),transparent 35%,rgba(34,211,238,.035));
+}
+.lb-home-department:hover{
+ transform:perspective(900px) rotateX(3deg) rotateY(-2deg) translateY(-7px)!important;
+ box-shadow:0 18px 0 -8px rgba(3,8,20,.58),0 28px 45px rgba(0,0,0,.32),0 0 25px rgba(34,211,238,.09)!important;
+}
+.lb-home-dept-icon{box-shadow:0 7px 18px rgba(37,99,235,.22);transform:translateZ(18px)}
+.lb-home-dept-copy{transform:translateZ(10px)}
+.lb-home-quick-row a{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease!important}
+.lb-home-quick-row a:hover{transform:translateY(-4px) translateZ(8px);border-color:rgba(34,211,238,.42)!important;box-shadow:0 16px 30px rgba(0,0,0,.22)}
+.btn.primary,.lb-main-cta,.hero-secondary,.navlinks .smallbtn,.navlinks .account-btn{
+ box-shadow:0 7px 0 -3px rgba(2,8,23,.65),0 12px 25px rgba(0,0,0,.2);
+}
+.btn.primary:hover,.lb-main-cta:hover,.hero-secondary:hover{transform:translateY(-3px);box-shadow:0 10px 0 -4px rgba(2,8,23,.6),0 18px 32px rgba(37,99,235,.24)!important}
+.tool-card,.card,.panel,.section-card,.hero-panel,.command-card,.lb-start-card,.lb-discover-card,.lb-video-card{
+ transform:translateZ(0);transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease!important;
+}
+.tool-card:hover,.card:hover,.panel:hover,.section-card:hover,.command-card:hover,.lb-start-card:hover,.lb-discover-card:hover,.lb-video-card:hover{
+ transform:translateY(-5px)!important;border-color:rgba(34,211,238,.38)!important;
+ box-shadow:0 22px 42px rgba(0,0,0,.3),0 0 24px rgba(34,211,238,.06)!important;
+}
+@media(max-width:760px){
+ .hero-dashboard{transform:none!important}
+ .hero-dashboard:hover{transform:translateY(-3px)!important}
+ .lb-home-department:hover{transform:translateY(-3px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-dashboard,.lb-home-department,.tool-card,.card,.panel,.section-card,.command-card{transform:none!important;transition:none!important}
+}
+
 </style>
 </head>
 <body>
