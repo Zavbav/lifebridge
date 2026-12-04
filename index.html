@@ -1438,6 +1438,52 @@ html body{background-color:#030407!important}
  #home:before,#home:after,.lb-note-top,.lb-note-bottom{animation:none!important}
 }
 </style>
+<style id="lifebridge-living-world-2026">
+/* LifeBridge: a calm, responsive sense of motion across the whole experience */
+:root{--lb-live-cyan:#22d3ee;--lb-live-blue:#3b82f6;--lb-live-violet:#8b5cf6;--lb-live-glow:rgba(34,211,238,.16)}
+html{scroll-behavior:smooth}
+body{background-size:180% 180%;animation:lbWorldDrift 34s ease-in-out infinite alternate}
+body:before{content:"";position:fixed;inset:-18%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 16% 22%,rgba(37,99,235,.13),transparent 36%),radial-gradient(ellipse at 84% 28%,rgba(139,92,246,.12),transparent 34%),radial-gradient(ellipse at 54% 88%,rgba(34,211,238,.09),transparent 38%);filter:blur(22px);animation:lbAtmosphere 22s ease-in-out infinite alternate}
+@keyframes lbWorldDrift{0%{background-position:0% 0%}100%{background-position:100% 100%}}
+@keyframes lbAtmosphere{0%{transform:translate3d(-2%,1%,0) scale(.98);opacity:.72}50%{transform:translate3d(2%,-1%,0) scale(1.04);opacity:1}100%{transform:translate3d(-1%,2%,0) scale(1.01);opacity:.82}}
+@keyframes lbSurfaceBreathe{0%,100%{box-shadow:0 18px 44px rgba(0,0,0,.22),0 0 0 rgba(34,211,238,0)}50%{box-shadow:0 22px 54px rgba(0,0,0,.28),0 0 26px rgba(34,211,238,.09)}}
+@keyframes lbFloatSoft{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes lbLightSweep{0%{background-position:180% 0}100%{background-position:-180% 0}}
+@keyframes lbReveal{from{opacity:0;translate:0 18px;filter:blur(5px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+@keyframes lbSignal{0%,100%{opacity:.65;scale:.92;box-shadow:0 0 0 0 rgba(34,211,238,.22)}50%{opacity:1;scale:1.08;box-shadow:0 0 0 7px rgba(34,211,238,0)}}
+.lb-living-surface{position:relative;isolation:isolate;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.75,.2,1),box-shadow .55s ease,border-color .55s ease;will-change:transform}
+.lb-living-surface.lb-in-view{animation:lbReveal .8s cubic-bezier(.2,.7,.2,1) both}
+.lb-living-surface:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.055) 42%,rgba(34,211,238,.08) 50%,transparent 72%);background-size:220% 100%;transition:opacity .45s ease}
+.lb-living-surface:hover:after{opacity:1;animation:lbLightSweep 1.5s ease}
+@media(hover:hover) and (pointer:fine){.lb-living-surface:hover{transform:translate3d(0,-6px,12px) rotateX(1deg);box-shadow:0 26px 58px rgba(0,0,0,.3),0 0 24px rgba(34,211,238,.09)}}
+.lb-live-hero{animation:lbSurfaceBreathe 8s ease-in-out infinite}
+.lb-live-float{animation:lbFloatSoft 7s ease-in-out infinite}
+.lb-live-delay-1{animation-delay:.7s!important}.lb-live-delay-2{animation-delay:1.4s!important}.lb-live-delay-3{animation-delay:2.1s!important}
+button,.btn,.lb-button,[role="button"]{transition:transform .22s ease,filter .22s ease,box-shadow .3s ease}
+@media(hover:hover) and (pointer:fine){button:hover,.btn:hover,.lb-button:hover,[role="button"]:hover{filter:brightness(1.09)}}
+button:active,.btn:active,.lb-button:active,[role="button"]:active{transform:translateY(1px) scale(.985)}
+a{transition:color .25s ease,text-shadow .25s ease}
+a:hover{text-shadow:0 0 16px rgba(34,211,238,.22)}
+input,textarea,select{transition:border-color .25s ease,box-shadow .25s ease,background-color .25s ease}
+input:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px rgba(34,211,238,.11),0 0 22px rgba(34,211,238,.08)}
+.lb-live-indicator,.status-dot,.online-dot{animation:lbSignal 2.8s ease-in-out infinite}
+.lb-live-progress{position:relative;overflow:hidden}
+.lb-live-progress:after{content:"";position:absolute;inset:0;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);animation:lbProgressShine 3.8s ease-in-out infinite}
+@keyframes lbProgressShine{0%{translate:-120% 0}65%,100%{translate:360% 0}}
+@media(max-width:760px){body:before{filter:blur(28px);opacity:.7}.lb-living-surface{will-change:auto}.lb-live-hero{animation-duration:11s}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.lb-living-surface{translate:none!important;transform:none!important}}
+</style>
+<script id="lifebridge-living-world-motion">
+(()=>{const boot=()=>{
+ const selectors=['.lb-command-overview','.lb-command-widget','.lb-command-goal','.lb-command-welcome','.lb-card','.tool-card','.feature-card','.quick-link','.dashboard-card','.home-card','main section article','main section .panel'];
+ const mark=()=>{let n=0;document.querySelectorAll(selectors.join(',')).forEach(el=>{if(el.closest('[data-no-live-motion]'))return;if(!el.classList.contains('lb-living-surface')){el.classList.add('lb-living-surface');if(n%4===1)el.classList.add('lb-live-delay-1');if(n%4===2)el.classList.add('lb-live-delay-2');if(n%4===3)el.classList.add('lb-live-delay-3');n++;}});};
+ mark();
+ if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('lb-in-view');io.unobserve(e.target);}}),{threshold:.08,rootMargin:'0px 0px -30px 0px'});document.querySelectorAll('.lb-living-surface').forEach(el=>io.observe(el));}
+ if('MutationObserver'in window){let queued=false;new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{mark();queued=false;});}).observe(document.body,{childList:true,subtree:true});}
+ const hero=document.querySelector('.lb-command-overview,.lb-command-welcome,.home-hero,.hero');if(hero)hero.classList.add('lb-live-hero');
+ document.querySelectorAll('.lb-command-widget:nth-child(2),.lb-command-goal').forEach(el=>el.classList.add('lb-live-float'));
+};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();})();
+</script>
 </head>
 <body>
 <div class="quick-palette hidden" id="quickPalette" role="dialog" aria-modal="true" aria-labelledby="quickPaletteTitle">
